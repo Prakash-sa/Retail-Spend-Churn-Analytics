@@ -1,0 +1,53 @@
+env: prod  # 'local' or 'prod'
+aws:
+  region: us-east-1
+  s3_bucket_raw: your-s3-bucket-raw
+  s3_bucket_curated: your-s3-bucket-curated
+  glue_database: retail_dw
+  emr_serverless:
+    application_id: YOUR-EMR-SERVERLESS-APP-ID
+    execution_role_arn: arn:aws:iam::123456789012:role/emr-serverless-job-role
+kafka:
+  bootstrap_servers: your-msk-bootstrap:9092
+  security_protocol: SASL_SSL
+  sasl_mechanism: IAM
+  topic_pos: pos_txn
+  topic_click: click_events
+tables:
+  silver_pos: retail_silver.pos_txn
+  gold_daily: retail_gold.cust_daily
+  features: retail_gold.cust_features
+  scores: retail_gold.cust_scores
+  model_metrics: retail_gold.model_metrics
+hbase:
+  namespace: retail
+  table: churn_features
+  column_family: metrics
+  rowkey: cust_id
+  zookeeper_quorum: zk1.example.com,zk2.example.com,zk3.example.com
+  zookeeper_port: 2181
+  write_buffer_bytes: 5242880
+  local_export_path: file:///workspace/tmp/hbase_export
+  columns:
+    - column: churn_score
+      qualifier: churn_score
+    - column: risk_band
+      qualifier: risk_band
+    - column: model_version
+      qualifier: model_version
+    - column: avg_basket
+      qualifier: avg_basket
+    - column: rfm_freq_30d
+      qualifier: freq_30d
+    - column: rfm_monetary_30d
+      qualifier: monetary_30d
+    - column: units_30d
+      qualifier: units_30d
+    - column: visits_7d
+      qualifier: visits_7d
+    - column: tickets_30d
+      qualifier: tickets_30d
+    - column: sentiment_30d
+      qualifier: sentiment_30d
+    - column: rfm_recency
+      qualifier: recency
