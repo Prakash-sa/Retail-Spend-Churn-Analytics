@@ -1,0 +1,39 @@
+{
+  "type": "record",
+  "name": "PosTxn",
+  "namespace": "retail",
+  "fields": [
+    {
+      "name": "txn_id",
+      "type": "string"
+    },
+    {
+      "name": "cust_id",
+      "type": "string"
+    },
+    {
+      "name": "ts",
+      "type": "string"
+    },
+    {
+      "name": "sku",
+      "type": "string"
+    },
+    {
+      "name": "qty",
+      "type": "int"
+    },
+    {
+      "name": "price",
+      "type": "double"
+    },
+    {
+      "name": "store_id",
+      "type": "string"
+    },
+    {
+      "name": "payment_type",
+      "type": "string"
+    }
+  ]
+}
