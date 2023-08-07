@@ -1,0 +1,1 @@
+Put small JSON files here to test local ETL.
